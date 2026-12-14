@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">HerSafeCyber logo</title>
+  <desc id="desc">A purple cyber shield protecting a rose heart</desc>
+  <defs>
+    <linearGradient id="shield" x1="45" y1="25" x2="208" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d39af2"/>
+      <stop offset="0.45" stop-color="#a266d8"/>
+      <stop offset="1" stop-color="#6535a1"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="91" y1="86" x2="165" y2="173" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2c9ed"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#4a1e70" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <path d="M128 20c-31 0-61 13-84 35v55c0 67 34 112 84 137 50-25 84-70 84-137V55c-23-22-53-35-84-35Z"
+          fill="#fdfbff" stroke="#c4a0df" stroke-width="8"/>
+    <path d="M128 35c-26 0-50 10-69 28v46c0 56 27 94 69 116 42-22 69-60 69-116V63c-19-18-43-28-69-28Z"
+          fill="url(#shield)"/>
+
+    <path d="M128 175c-7-6-43-31-43-62 0-17 13-30 30-30 6 0 12 2 17 7 5-5 11-7 17-7 17 0 30 13 30 30 0 31-36 56-51 62Z"
+          fill="url(#heart)" stroke="#fff" stroke-width="5"/>
+    <path d="M128 155c-5-4-28-20-28-40 0-9 7-16 16-16 6 0 11 3 14 9 3-6 8-9 14-9 9 0 16 7 16 16 0 20-23 36-32 40Z"
+          fill="#ead1f4"/>
+
+    <path d="M128 52v29" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <circle cx="128" cy="49" r="10" fill="#fff"/>
+    <circle cx="128" cy="49" r="4" fill="#9b61ce"/>
+
+    <path d="M86 74l-9-9M170 74l9-9M80 96H64M176 96h16"
+          stroke="#f7eaff" stroke-width="5" stroke-linecap="round" opacity=".78"/>
+  </g>
+</svg>
