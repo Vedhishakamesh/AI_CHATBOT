@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Cybercrime | HerSafeCyber</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">🚨</div>
+                <div><p class="feature-eyebrow">Safe reporting</p><h1>Report Cybercrime</h1></div>
+            </div>
+            <p class="feature-intro">Understand the safest next steps for your online incident.</p>
+
+            <section class="report-panel">
+                <h2>What happened?</h2>
+                <form id="guidance-form" class="guidance-form">
+
+        <label for="incident">Select incident category</label>
+        <select id="incident" required>
+            <option value="">Choose a category</option>
+            <option>Online Harassment</option>
+            <option>Cyberstalking</option>
+            <option>Fake Social Media Profile</option>
+            <option>Cyberbullying</option>
+            <option>Financial Cyber Fraud</option>
+            <option>Threats or Blackmail</option>
+            <option>Other Cybercrime</option>
+        </select>
+
+        <br><br>
+
+        <label for="description">Briefly describe the incident (optional)</label>
+        <textarea id="description"
+                  rows="5"
+                  maxlength="2000"
+                  placeholder="Describe what happened. Do not include passwords, OTPs or sensitive personal details."></textarea>
+
+        <br><br>
+
+        <button type="submit" class="feature-action primary-action">Get Reporting Guidance</button>
+
+    </form>
+
+    <section id="guidance" hidden>
+        <h2>Reporting Guidance</h2>
+        <p id="guidance-text"></p>
+
+        <a href="https://cybercrime.gov.in/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Visit Official Cybercrime Portal
+        </a>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+
+<script>
+const form = document.getElementById("guidance-form");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const category = document.getElementById("incident").value;
+
+    const messages = {
+        "Online Harassment": "Preserve relevant messages and report the account on the platform. You can also submit a complaint through the official cybercrime portal.",
+        "Cyberstalking": "Keep records of unwanted online contact, review account privacy and seek help through official reporting channels.",
+        "Fake Social Media Profile": "Save the profile URL and screenshots, report impersonation to the platform and use the official portal if necessary.",
+        "Cyberbullying": "Preserve relevant communications, use platform reporting tools and seek support from someone you trust.",
+        "Financial Cyber Fraud": "Contact your bank immediately and call 1930 as soon as possible. Use the official portal to report the incident.",
+        "Threats or Blackmail": "Prioritise your safety, preserve relevant communications and contact the appropriate authorities.",
+        "Other Cybercrime": "Describe the incident accurately when submitting your complaint through the official portal."
+    };
+
+    document.getElementById("guidance-text").textContent =
+        messages[category];
+
+    document.getElementById("guidance").hidden = false;
+});
+</script>
+
+</body>
+</html>

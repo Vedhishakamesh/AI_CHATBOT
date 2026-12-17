@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Safety Check | HerSafeCyber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">✅</div>
+                <div><p class="feature-eyebrow">Personal review</p><h1>Digital Safety Check</h1></div>
+            </div>
+            <p class="feature-intro">Complete this private, local checklist to identify practical account and privacy improvements.</p>
+
+            <section class="feature-info-panel">
+                <div class="checklist" id="safety-checklist">
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Use two-factor authentication</strong><span>Enable app or security-key verification on important accounts.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Use unique passwords</strong><span>Use a trusted password manager rather than repeating passwords.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Review active sessions</strong><span>Sign out devices or sessions you do not recognise.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Limit location sharing</strong><span>Review social-media, photo, map and device location permissions.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Review profile privacy</strong><span>Limit who can find, follow, tag and message you.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Check app permissions</strong><span>Remove access that is unnecessary for camera, microphone or contacts.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Protect recovery details</strong><span>Keep recovery email and phone number private and up to date.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Review trusted contacts</strong><span>Remove old contacts, followers and shared albums you no longer trust.</span></div></label>
+                </div>
+                <div class="check-score"><span id="check-message">Complete the checks above to see your safety progress.</span><strong id="check-score">0/8</strong></div>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+<script>
+const checks = Array.from(document.querySelectorAll("#safety-checklist input"));
+function updateSafetyCheck() {
+    const completed = checks.filter((check) => check.checked).length;
+    document.getElementById("check-score").textContent = `${completed}/8`;
+    document.getElementById("check-message").textContent =
+        completed === 8 ? "Excellent. Keep reviewing these settings regularly." :
+        completed >= 5 ? "Good progress. Prioritise the remaining checks." :
+        "A few small changes can significantly improve your account safety.";
+}
+checks.forEach((check) => check.addEventListener("change", updateSafetyCheck));
+</script>
+</body>
+</html>

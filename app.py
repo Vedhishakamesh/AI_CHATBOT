@@ -51,6 +51,64 @@ def index():
     get_chat_session_id()
 
     return render_template("index.html")
+# Report Cybercrime Page
+@app.get("/report")
+def report():
+    return render_template("report.html")
+
+
+# Cyber Safety Centre
+@app.get("/safety")
+def safety():
+    return render_template("safety.html")
+
+
+# Cybersecurity knowledge quiz
+@app.get("/quiz")
+def quiz():
+    return render_template("quiz.html")
+
+
+# Fake profile awareness guide
+@app.get("/profiles")
+def profile_awareness():
+    return render_template("profile_awareness.html")
+
+
+# User profile and security settings
+@app.get("/settings")
+def settings():
+    return render_template("settings.html")
+
+
+# Emergency Assistance
+@app.get("/emergency")
+def emergency():
+    return render_template("emergency.html")
+
+
+# Evidence Preservation Guide
+@app.get("/evidence")
+def evidence():
+    return render_template("evidence.html")
+
+
+# Personal digital safety checklist
+@app.get("/check")
+def safety_check():
+    return render_template("check.html")
+
+
+# Scam and suspicious message detector
+@app.get("/scam")
+def scam_check():
+    return render_template("scam.html")
+
+
+# Trusted support and resources
+@app.get("/support")
+def support():
+    return render_template("support.html")
 
 
 # Chat endpoint

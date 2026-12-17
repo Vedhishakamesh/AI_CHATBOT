@@ -1,0 +1,62 @@
+<aside class="sidebar">
+    <div class="brand">
+        <img src="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}" alt="HerSafeCyber Logo">
+        <h2>HerSafeCyber</h2>
+    </div>
+
+    <button class="new-chat sidebar-chat-link" id="clear-chat" type="button">+ New Chat</button>
+
+    <nav class="sidebar-section" aria-label="Safety features">
+        <h4>SAFETY FEATURES</h4>
+        <a href="{{ url_for('index') }}" class="sidebar-item nav-link {% if request.endpoint == 'index' %}nav-active{% endif %}">
+            🏠 &nbsp; Home
+        </a>
+        <a href="{{ url_for('report') }}" class="sidebar-item nav-link {% if request.endpoint == 'report' %}nav-active{% endif %}">
+            🚨 &nbsp; Report Cybercrime
+        </a>
+        <a href="{{ url_for('safety') }}" class="sidebar-item nav-link {% if request.endpoint == 'safety' %}nav-active{% endif %}">
+            🛡️ &nbsp; Cyber Safety Centre
+        </a>
+        <a href="{{ url_for('quiz') }}" class="sidebar-item nav-link {% if request.endpoint == 'quiz' %}nav-active{% endif %}">
+            🧠 &nbsp; Cybersecurity Quiz
+        </a>
+        <a href="{{ url_for('profile_awareness') }}" class="sidebar-item nav-link {% if request.endpoint == 'profile_awareness' %}nav-active{% endif %}">
+            🕵️ &nbsp; Fake Profile Awareness
+        </a>
+        <a href="{{ url_for('emergency') }}" class="sidebar-item nav-link {% if request.endpoint == 'emergency' %}nav-active{% endif %}">
+            📞 &nbsp; Emergency Assistance
+        </a>
+        <a href="{{ url_for('evidence') }}" class="sidebar-item nav-link {% if request.endpoint == 'evidence' %}nav-active{% endif %}">
+            🔐 &nbsp; Evidence Guide
+        </a>
+        <a href="{{ url_for('safety_check') }}" class="sidebar-item nav-link {% if request.endpoint == 'safety_check' %}nav-active{% endif %}">
+            ✅ &nbsp; Safety Check
+        </a>
+        <a href="{{ url_for('scam_check') }}" class="sidebar-item nav-link {% if request.endpoint == 'scam_check' %}nav-active{% endif %}">
+            🔎 &nbsp; Scam Checker
+        </a>
+        <a href="{{ url_for('support') }}" class="sidebar-item nav-link {% if request.endpoint == 'support' %}nav-active{% endif %}">
+            💜 &nbsp; Support Resources
+        </a>
+        <a href="{{ url_for('settings') }}" class="sidebar-item nav-link {% if request.endpoint == 'settings' %}nav-active{% endif %}">
+            ⚙️ &nbsp; Settings
+        </a>
+    </nav>
+
+    <button class="quick-exit" id="quick-exit" type="button" title="Leave this website quickly">
+        ⇥ Quick Exit
+    </button>
+
+    <div class="sidebar-footer">
+        <div class="profile">
+            <div class="profile-icon">H</div>
+            <div><strong>HerSafeCyber</strong><small>AI Assistant</small></div>
+        </div>
+    </div>
+</aside>
+
+<script>
+document.getElementById("quick-exit")?.addEventListener("click", function () {
+    window.location.replace("https://www.google.com");
+});
+</script>

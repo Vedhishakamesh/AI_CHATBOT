@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Quiz | HerSafeCyber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=8) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon" aria-hidden="true">🧠</div>
+                <div><p class="feature-eyebrow">Learn as you go</p><h1>Cybersecurity Quiz</h1></div>
+            </div>
+            <p class="feature-intro">Answer six questions about everyday digital safety. Each answer includes a quick explanation. Your answers stay in this page and aren't saved.</p>
+
+            <section class="feature-info-panel quiz-panel" aria-labelledby="quiz-question" aria-describedby="quiz-progress">
+                <div class="quiz-progress-row">
+                    <span id="quiz-progress">Question 1 of 6</span>
+                    <span id="quiz-score" aria-live="polite">Score: 0</span>
+                </div>
+                <progress id="quiz-progress-bar" max="6" value="1" aria-label="Quiz progress"></progress>
+                <h2 id="quiz-question" tabindex="-1"></h2>
+                <div id="quiz-options" class="quiz-options"></div>
+                <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+                <div class="quiz-controls">
+                    <button id="quiz-next" class="feature-action primary-action" type="button" disabled>Check answer</button>
+                </div>
+            </section>
+            <section id="quiz-results" class="feature-info-panel quiz-results" aria-live="polite" hidden>
+                <h2 id="quiz-result-heading"></h2>
+                <p id="quiz-result-message"></p>
+                <button id="quiz-restart" class="feature-action primary-action" type="button">Try again</button>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+<script>
+const quizQuestions = [
+    {
+        question: "You receive an unexpected message asking you to verify your account through a link. What should you do?",
+        options: [
+            "Open the link quickly before the account is locked",
+            "Avoid the link and check your account using its official app or website",
+            "Reply with your password to confirm your identity"
+        ],
+        answer: 1,
+        explanation: "Unexpected urgency and login links are common phishing tactics. Go directly to the official app or site instead."
+    },
+    {
+        question: "Which password habit best protects your accounts?",
+        options: [
+            "Use one memorable password everywhere",
+            "Change one character in the same password for each site",
+            "Use a different, strong password for every account"
+        ],
+        answer: 2,
+        explanation: "Unique passwords prevent a breach on one service from unlocking your other accounts. A password manager can help."
+    },
+    {
+        question: "A caller asks you to read out a one-time passcode you just received. What is safest?",
+        options: [
+            "Never share it; contact the service through its official channel",
+            "Share it if the caller knows your name",
+            "Share only the first few digits"
+        ],
+        answer: 0,
+        explanation: "One-time codes are meant only for you. A legitimate support agent should not ask you to disclose them."
+    },
+    {
+        question: "What is a good way to reduce unwanted location exposure?",
+        options: [
+            "Keep location access on for every app",
+            "Review location permissions and disable access apps don't need",
+            "Post travel plans publicly so friends can track you"
+        ],
+        answer: 1,
+        explanation: "Review location permissions on your device and in social apps. Share your location only with people you trust."
+    },
+    {
+        question: "You find an unfamiliar device signed in to one of your accounts. What should you do first?",
+        options: [
+            "Ignore it unless something looks different",
+            "Sign out the unfamiliar session, change your password and review account security",
+            "Send the device owner a message"
+        ],
+        answer: 1,
+        explanation: "End sessions you don't recognise, secure the account with a new unique password, and check recovery details and two-factor authentication."
+    },
+    {
+        question: "A stranger online asks for personal photos and says they will keep them private. What is a safe response?",
+        options: [
+            "Share them if the person seems friendly",
+            "Share them only after sending your full name",
+            "Don't share anything you're uncomfortable with; block or report pressure"
+        ],
+        answer: 2,
+        explanation: "You never owe anyone personal images or information. If someone pressures or threatens you, save evidence if safe and seek trusted support."
+    }
+];
+
+const questionElement = document.getElementById("quiz-question");
+const optionsElement = document.getElementById("quiz-options");
+const progressElement = document.getElementById("quiz-progress");
+const progressBar = document.getElementById("quiz-progress-bar");
+const scoreElement = document.getElementById("quiz-score");
+const feedbackElement = document.getElementById("quiz-feedback");
+const nextButton = document.getElementById("quiz-next");
+const quizPanel = document.querySelector(".quiz-panel");
+const resultsPanel = document.getElementById("quiz-results");
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+    const currentQuestion = quizQuestions[questionIndex];
+    answered = false;
+    progressElement.textContent = `Question ${questionIndex + 1} of ${quizQuestions.length}`;
+    progressBar.value = questionIndex + 1;
+    scoreElement.textContent = `Score: ${score}`;
+    questionElement.textContent = currentQuestion.question;
+    feedbackElement.textContent = "";
+    nextButton.disabled = true;
+    nextButton.textContent = "Check answer";
+    optionsElement.replaceChildren();
+
+    currentQuestion.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.type = "button";
+        button.textContent = option;
+        button.addEventListener("click", () => selectAnswer(index));
+        optionsElement.appendChild(button);
+    });
+}
+
+function selectAnswer(selectedIndex) {
+    if (answered) return;
+    answered = true;
+    const currentQuestion = quizQuestions[questionIndex];
+    const optionButtons = Array.from(optionsElement.children);
+    const isCorrect = selectedIndex === currentQuestion.answer;
+
+    optionButtons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === currentQuestion.answer) button.classList.add("is-correct");
+        if (index === selectedIndex && !isCorrect) button.classList.add("is-incorrect");
+    });
+
+    if (isCorrect) score += 1;
+    scoreElement.textContent = `Score: ${score}`;
+    feedbackElement.textContent = `${isCorrect ? "Correct!" : "Not quite."} ${currentQuestion.explanation}`;
+    feedbackElement.classList.toggle("is-correct", isCorrect);
+    feedbackElement.classList.toggle("is-incorrect", !isCorrect);
+    nextButton.disabled = false;
+    nextButton.textContent = questionIndex === quizQuestions.length - 1 ? "See my result" : "Next question";
+}
+
+nextButton.addEventListener("click", () => {
+    if (!answered) return;
+    if (questionIndex < quizQuestions.length - 1) {
+        questionIndex += 1;
+        showQuestion();
+        questionElement.focus();
+        return;
+    }
+
+    quizPanel.hidden = true;
+    resultsPanel.hidden = false;
+    document.getElementById("quiz-result-heading").textContent = `You scored ${score} out of ${quizQuestions.length}`;
+    document.getElementById("quiz-result-message").textContent =
+        score === quizQuestions.length ? "Excellent work! Keep using these habits to protect your accounts and privacy." :
+        score >= 4 ? "Great effort. Review the explanations above and keep practising these safety habits." :
+        "Every question is a chance to learn. Review the explanations and try again when you're ready.";
+    document.getElementById("quiz-restart").focus();
+});
+
+document.getElementById("quiz-restart").addEventListener("click", () => {
+    questionIndex = 0;
+    score = 0;
+    resultsPanel.hidden = true;
+    quizPanel.hidden = false;
+    showQuestion();
+    questionElement.focus();
+});
+
+showQuestion();
+</script>
+</body>
+</html>

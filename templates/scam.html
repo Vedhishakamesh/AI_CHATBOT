@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Checker | HerSafeCyber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">🔎</div>
+                <div><p class="feature-eyebrow">Warning-sign review</p><h1>Scam & Link Checker</h1></div>
+            </div>
+            <p class="feature-intro">Paste a suspicious message or link here. This check is informational and runs locally without sending the text to a server.</p>
+
+            <section class="feature-info-panel tool-panel">
+                <div class="tool-field">
+                    <label for="scam-text"><strong>Message or link</strong></label>
+                    <textarea id="scam-text" class="guidance-form textarea" placeholder="Example: A message asking you to verify an account urgently..."></textarea>
+                    <button class="feature-action primary-action" id="check-scam" type="button">Check for Warning Signs</button>
+                </div>
+                <div class="risk-result" id="risk-result" hidden>
+                    <h2 id="risk-heading"></h2>
+                    <p id="risk-summary"></p>
+                    <ul id="risk-list"></ul>
+                </div>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+<script>
+document.getElementById("check-scam").addEventListener("click", function () {
+    const text = document.getElementById("scam-text").value.trim();
+    const lower = text.toLowerCase();
+    if (!text) {
+        document.getElementById("scam-text").focus();
+        return;
+    }
+    const warnings = [
+        ["urgent", "Creates urgency or pressure"],
+        ["verify", "Requests urgent account verification"],
+        ["otp", "Requests an OTP or verification code"],
+        ["password", "Requests your password"],
+        ["gift", "Promises a prize or unexpected gift"],
+        ["transfer", "Requests a payment or money transfer"],
+        ["click", "Pressures you to click a link"],
+        ["crypto", "Promotes investment or cryptocurrency"],
+        ["whatsapp", "Moves the conversation to a private channel"],
+        ["lottery", "Promotes a prize or lottery"],
+        ["fees", "Requests advance or tax fees"],
+        ["http://", "Uses an unencrypted HTTP link"]
+    ];
+    const matched = warnings.filter(([word]) => lower.includes(word)).map(([, label]) => label);
+    if (!matched.length) {
+        matched.push("No obvious keyword warning signs were detected. This does not confirm that the message is safe.");
+    }
+    document.getElementById("risk-heading").textContent =
+        matched.length > 1 ? "Possible scam warning signs" : "Low-confidence result";
+    document.getElementById("risk-summary").textContent =
+        "Do not share codes or passwords. Verify independently using an official website or a known phone number.";
+    document.getElementById("risk-list").innerHTML = matched.map((item) => `<li>${item}</li>`).join("");
+    document.getElementById("risk-result").hidden = false;
+});
+</script>
+</body>
+</html>

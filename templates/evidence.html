@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evidence Guide | HerSafeCyber</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">🔐</div>
+                <div><p class="feature-eyebrow">Preserve safely</p><h1>Evidence Preservation Guide</h1></div>
+            </div>
+            <p class="feature-intro">Safely preserve relevant digital information when experiencing online harassment or cybercrime.</p>
+
+            <div class="feature-card-grid">
+        <article class="suggestion-card">
+            <div class="card-icon">📸</div>
+            <h3>Save Screenshots</h3>
+            <p>
+                Preserve screenshots of relevant messages,
+                suspicious profiles and online interactions.
+                Include visible dates and timestamps when possible.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">🔗</div>
+            <h3>Save Profile URLs</h3>
+            <p>
+                Keep the original URLs of suspicious websites,
+                social media profiles and relevant posts.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">💬</div>
+            <h3>Preserve Messages</h3>
+            <p>
+                Keep relevant conversations and original messages.
+                Avoid editing or altering the available records.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">📅</div>
+            <h3>Record Important Dates</h3>
+            <p>
+                Maintain a private timeline of relevant incidents,
+                including dates and approximate times.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">☁️</div>
+            <h3>Secure Your Records</h3>
+            <p>
+                Store copies in a secure location accessible
+                only to you. Protect your accounts with strong security.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">🛡️</div>
+            <h3>Protect Your Privacy</h3>
+            <p>
+                Do not publicly share evidence containing private
+                information. Avoid forwarding sensitive material unnecessarily.
+            </p>
+        </article>
+
+            </div>
+
+    <section class="feature-info-panel">
+        <h2>Important Safety Reminders</h2>
+        <ul class="feature-list">
+            <li>Never share passwords or OTPs.</li>
+            <li>Do not alter original evidence.</li>
+            <li>Do not confront someone if it could put you at risk.</li>
+            <li>Seek help from trusted people or appropriate authorities.</li>
+            <li>Use official reporting channels for complaints.</li>
+        </ul>
+
+    </section>
+
+    <div class="feature-actions">
+        <a class="feature-action primary-action" href="{{ url_for('report') }}">
+            🚨 Go to Report Cybercrime
+        </a>
+    </div>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+
+</body>
+</html>

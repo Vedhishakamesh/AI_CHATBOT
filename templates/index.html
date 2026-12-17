@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,231 +7,250 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>HerSafeCyber | Women's Digital Safety</title>
+
     <link rel="icon" type="image/svg+xml"
           href="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}">
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css', v=3) }}">
+          href="{{ url_for('static', filename='style.css', v=7) }}">
 </head>
 
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- LEFT SIDEBAR -->
-        <aside class="sidebar">
+    {% include "_sidebar.html" %}
 
-            <div class="brand">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <span class="header-label">
+                    WOMEN'S CYBERSECURITY
+                </span>
+            </div>
+
+            <div class="online-status">
+                <span class="status-dot"></span>
+                HerSafeCyber AI
+            </div>
+
+        </header>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section" id="welcome-section">
+
+            <div class="welcome-logo">
                 <img src="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}"
-                     alt="HerSafeCyber Logo">
-
-                <h2>HerSafeCyber</h2>
+                     alt="HerSafeCyber">
             </div>
 
-            <button class="new-chat" id="clear-chat">
-                + New Chat
-            </button>
+            <p class="welcome-label">
+                YOUR PERSONAL DIGITAL SAFETY COMPANION
+            </p>
 
-            <div class="sidebar-section">
-                <h4>YOUR WORKSPACE</h4>
+            <h1>
+                Hi, I'm <span>HerSafeCyber.</span>
+            </h1>
 
-                <div class="sidebar-item">
-                    🛡️ &nbsp; Women's Cyber Safety
-                </div>
+            <h2>
+                How can I help you stay safe online?
+            </h2>
 
-                <div class="sidebar-item">
-                    🔒 &nbsp; Digital Privacy
-                </div>
+            <p class="welcome-description">
+                Your trusted AI assistant for women's cybersecurity,
+                online privacy and digital protection.
+            </p>
 
-                <div class="sidebar-item">
-                    💜 &nbsp; Online Protection
-                </div>
+            <!-- CLICKABLE SUGGESTION CARDS -->
+            <div class="suggestion-grid">
+
+                <a href="{{ url_for('safety') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+
+                    <div class="card-icon">🛡️</div>
+
+                    <h3>Prevent Cyberstalking</h3>
+
+                    <p>
+                        Learn how to identify and respond to cyberstalking.
+                    </p>
+
+                </a>
+
+                <a href="{{ url_for('safety') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+
+                    <div class="card-icon">🔐</div>
+
+                    <h3>Protect Social Media</h3>
+
+                    <p>
+                        Discover ways to secure your social media accounts.
+                    </p>
+
+                </a>
+
+                <a href="{{ url_for('safety') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+
+                    <div class="card-icon">🚨</div>
+
+                    <h3>Identify Online Scams</h3>
+
+                    <p>
+                        Understand common online scams and stay protected.
+                    </p>
+
+                </a>
+
+                <a href="{{ url_for('report') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+
+                    <div class="card-icon">💜</div>
+
+                    <h3>Report Cyber Harassment</h3>
+
+                    <p>
+                        Learn how to report online harassment safely.
+                    </p>
+
+                </a>
+
+                <a href="{{ url_for('safety_check') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="card-icon">✅</div>
+                    <h3>Run a Safety Check</h3>
+                    <p>Review passwords, privacy, location sharing and account security.</p>
+                </a>
+
+                <a href="{{ url_for('scam_check') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="card-icon">🔎</div>
+                    <h3>Check a Scam or Link</h3>
+                    <p>Identify common warning signs in messages, profiles and offers.</p>
+                </a>
+
+                <a href="{{ url_for('support') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="card-icon">💜</div>
+                    <h3>Find Trusted Support</h3>
+                    <p>Locate helplines and organisations that can provide assistance.</p>
+                </a>
+
+                <a href="{{ url_for('quiz') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="card-icon">🧠</div>
+                    <h3>Take a Cybersecurity Quiz</h3>
+                    <p>Test your knowledge of phishing, passwords and online privacy.</p>
+                </a>
+
+                <a href="{{ url_for('profile_awareness') }}"
+                   class="suggestion-card"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="card-icon">🕵️</div>
+                    <h3>Spot a Fake Profile</h3>
+                    <p>Learn warning signs of impersonation and safer ways to verify an account.</p>
+                </a>
+
             </div>
 
-            <div class="sidebar-footer">
-                <div class="profile">
-                    <div class="profile-icon">H</div>
+        </section>
 
-                    <div>
-                        <strong>HerSafeCyber</strong>
-                        <small>AI Assistant</small>
-                    </div>
-                </div>
-            </div>
-
-        </aside>
-
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <!-- TOP HEADER -->
-            <header class="top-header">
-
-                <div>
-                    <span class="header-label">
-                        WOMEN'S CYBERSECURITY
-                    </span>
-                </div>
-
-                <div class="online-status">
-                    <span class="status-dot"></span>
-                    HerSafeCyber AI
-                </div>
-
-            </header>
-
-
-            <!-- WELCOME SECTION -->
-            <section class="welcome-section" id="welcome-section">
-
-                <div class="welcome-logo">
-                    <img src="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}"
-                         alt="HerSafeCyber">
-                </div>
-
-                <p class="welcome-label">
-                    YOUR PERSONAL DIGITAL SAFETY COMPANION
-                </p>
-
-                <h1>
-                    Hi, I'm <span>HerSafeCyber.</span>
-                </h1>
-
-                <h2>
-                    How can I help you stay safe online?
-                </h2>
-
-                <p class="welcome-description">
-                    Your trusted AI assistant for women's cybersecurity,
-                    online privacy and digital protection.
-                </p>
-
-
-                <!-- SUGGESTION CARDS -->
-                <div class="suggestion-grid">
-
-                    <div class="suggestion-card">
-                        <div class="card-icon">🛡️</div>
-
-                        <h3>Prevent Cyberstalking</h3>
-
-                        <p>
-                            Learn how to identify and respond to cyberstalking.
-                        </p>
-                    </div>
-
-
-                    <div class="suggestion-card">
-                        <div class="card-icon">🔐</div>
-
-                        <h3>Protect Social Media</h3>
-
-                        <p>
-                            Discover ways to secure your social media accounts.
-                        </p>
-                    </div>
-
-
-                    <div class="suggestion-card">
-                        <div class="card-icon">🚨</div>
-
-                        <h3>Identify Online Scams</h3>
-
-                        <p>
-                            Understand common online scams and stay protected.
-                        </p>
-                    </div>
-
-
-                    <div class="suggestion-card">
-                        <div class="card-icon">💜</div>
-
-                        <h3>Report Cyber Harassment</h3>
-
-                        <p>
-                            Learn how to report online harassment safely.
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- CHAT MESSAGES -->
-            <section id="messages"
-                     class="messages"
-                     aria-live="polite"
-                     aria-label="Chat messages">
-
-            </section>
-
-
-            <!-- LOADING INDICATOR -->
-            <div id="loading"
-                 class="loading-row"
-                 role="status"
+        <!-- CHAT MESSAGES -->
+        <section id="messages"
+                 class="messages"
                  aria-live="polite"
-                 aria-atomic="true"
-                 hidden>
+                 aria-label="Chat messages">
+        </section>
 
-                <div class="thinking-avatar" aria-hidden="true">
+        <!-- LOADING INDICATOR -->
+        <div id="loading"
+             class="loading-row"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true"
+             hidden>
+
+            <div class="thinking-avatar" aria-hidden="true">
+
+                <img src="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}"
+                     alt="">
+
+            </div>
+
+            <div class="thinking-bubble">
+
+                <span class="thinking-label">
+                    HerSafeCyber is thinking
+                </span>
+
+                <span class="typing-indicator" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- CHAT INPUT -->
+        <div class="chat-input-area">
+
+            <form id="chat-form" class="chat-form">
+
+                <span class="chat-input-icon" aria-hidden="true">
+
                     <img src="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}"
                          alt="">
-                </div>
 
-                <div class="thinking-bubble">
-                    <span class="thinking-label">HerSafeCyber is thinking</span>
-                    <span class="typing-indicator" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </div>
+                </span>
 
-            </div>
+                <input
+                    id="message-input"
+                    type="text"
+                    aria-label="Message HerSafeCyber"
+                    placeholder="Ask HerSafeCyber about online safety..."
+                    autocomplete="off"
+                    maxlength="4000"
+                >
 
+                <button id="send-button" type="submit">
 
-            <!-- CHAT INPUT -->
-            <div class="chat-input-area">
+                    <span class="send-label">Send</span>
 
-                <form id="chat-form" class="chat-form">
+                    <span class="send-icon" aria-hidden="true">➤</span>
 
-                    <span class="chat-input-icon" aria-hidden="true">
-                        <img src="{{ url_for('static', filename='images/hersafecyber-logo.svg') }}"
-                             alt="">
-                    </span>
+                </button>
 
-                    <input
-                        id="message-input"
-                        type="text"
-                        aria-label="Message HerSafeCyber"
-                        placeholder="Ask HerSafeCyber about online safety..."
-                        autocomplete="off"
-                        maxlength="4000"
-                    >
+            </form>
 
-                    <button id="send-button" type="submit">
-                        <span class="send-label">Send</span>
-                        <span class="send-icon" aria-hidden="true">➤</span>
-                    </button>
+            <p class="input-footer">
+                HerSafeCyber focuses exclusively on women's cybersecurity
+                and digital safety.
+            </p>
 
-                </form>
+        </div>
 
-                <p class="input-footer">
-                    HerSafeCyber focuses exclusively on women's cybersecurity
-                    and digital safety.
-                </p>
+        {% include "_creator_footer.html" %}
+    </main>
 
-            </div>
+</div>
 
-        </main>
-
-    </div>
-
-
-    <script src="{{ url_for('static', filename='script.js', v=2) }}"></script>
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js', v=3) }}"></script>
 
 </body>
 </html>

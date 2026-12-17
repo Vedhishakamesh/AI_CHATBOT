@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | HerSafeCyber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=8) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon" aria-hidden="true">⚙️</div>
+                <div><p class="feature-eyebrow">Your preferences</p><h1>Settings</h1></div>
+            </div>
+            <p class="feature-intro">Manage a small local profile and find practical guidance for protecting account credentials. This app does not have user accounts and will never ask for your passwords here.</p>
+
+            <section class="feature-info-panel" aria-labelledby="profile-settings-heading">
+                <h2 id="profile-settings-heading">Your profile</h2>
+                <p>Your display name and safety topic are stored only in this browser. They are not sent to HerSafeCyber or used to sign in.</p>
+                <form id="settings-form" class="guidance-form settings-form">
+                    <label for="settings-display-name">Display name</label>
+                    <input id="settings-display-name" name="display-name" type="text" maxlength="40" autocomplete="nickname" required>
+
+                    <label for="settings-safety-focus">Safety topic</label>
+                    <select id="settings-safety-focus" name="safety-focus">
+                        <option value="general">General digital safety</option>
+                        <option value="account-security">Account and password security</option>
+                        <option value="privacy">Privacy and location sharing</option>
+                        <option value="scams">Scams and suspicious profiles</option>
+                    </select>
+
+                    <div class="settings-actions">
+                        <button class="feature-action primary-action" type="submit">Save profile settings</button>
+                        <button class="feature-action" id="clear-profile" type="button">Clear local profile</button>
+                    </div>
+                </form>
+                <p id="settings-status" class="settings-status" role="status" aria-live="polite">Choose a display name and safety topic. Do not enter passwords or other secrets.</p>
+            </section>
+
+            <section class="feature-info-panel" aria-labelledby="credential-guidance-heading">
+                <h2 id="credential-guidance-heading">Credential safety</h2>
+                <p>Credentials include passwords, passkeys, recovery codes and one-time verification codes. Keep them private—even from people claiming to be support staff.</p>
+                <ul class="feature-list">
+                    <li>Use a unique, long password for each account; a reputable password manager can help.</li>
+                    <li>Turn on multifactor authentication or passkeys when available. Never share a one-time code or recovery code.</li>
+                    <li>Do not enter passwords, codes or recovery details into this chatbot or send them in messages.</li>
+                    <li>If a password may be exposed, visit the service through its official app or website, change it, and review signed-in devices and recovery options.</li>
+                </ul>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+<script>
+const settingsForm = document.getElementById("settings-form");
+const displayNameInput = document.getElementById("settings-display-name");
+const safetyFocusSelect = document.getElementById("settings-safety-focus");
+const settingsStatus = document.getElementById("settings-status");
+const profileStorageKey = "hersafecyber.profile-settings";
+const safetyFocuses = new Set(["general", "account-security", "privacy", "scams"]);
+
+function setSettingsStatus(message) {
+    settingsStatus.textContent = message;
+}
+
+try {
+    const savedProfile = localStorage.getItem(profileStorageKey);
+    if (savedProfile) {
+        const profile = JSON.parse(savedProfile);
+        if (typeof profile.displayName === "string") {
+            displayNameInput.value = profile.displayName;
+        }
+        if (safetyFocuses.has(profile.safetyFocus)) {
+            safetyFocusSelect.value = profile.safetyFocus;
+        }
+        setSettingsStatus("Your profile settings are saved in this browser only.");
+    }
+} catch (error) {
+    setSettingsStatus("Saved profile settings could not be read. You can save new settings to replace them.");
+}
+
+settingsForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!settingsForm.reportValidity()) return;
+
+    const profile = {
+        displayName: displayNameInput.value.trim(),
+        safetyFocus: safetyFocusSelect.value
+    };
+
+    if (!profile.displayName) {
+        displayNameInput.focus();
+        setSettingsStatus("Enter a display name before saving.");
+        return;
+    }
+
+    try {
+        localStorage.setItem(profileStorageKey, JSON.stringify(profile));
+        setSettingsStatus("Profile settings saved in this browser only. No password or login credentials were stored.");
+    } catch (error) {
+        setSettingsStatus("Could not save your profile in this browser. Your settings were not saved.");
+    }
+});
+
+document.getElementById("clear-profile").addEventListener("click", () => {
+    try {
+        localStorage.removeItem(profileStorageKey);
+        settingsForm.reset();
+        safetyFocusSelect.value = "general";
+        setSettingsStatus("Local profile settings cleared.");
+    } catch (error) {
+        setSettingsStatus("Could not clear the local profile from this browser.");
+    }
+});
+</script>
+</body>
+</html>

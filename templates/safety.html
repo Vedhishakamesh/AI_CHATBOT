@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Safety Centre | HerSafeCyber</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">🛡️</div>
+                <div><p class="feature-eyebrow">Digital protection</p><h1>Cyber Safety Centre</h1></div>
+            </div>
+            <p class="feature-intro">Protect your identity, privacy and personal information in the digital world.</p>
+
+            <div class="feature-card-grid">
+
+        <article class="suggestion-card">
+            <div class="card-icon">📱</div>
+            <h3>Social Media Protection</h3>
+            <p>
+                Keep your accounts private, review followers,
+                enable two-factor authentication and report suspicious accounts.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">🔐</div>
+            <h3>Password Security</h3>
+            <p>
+                Use unique passwords for different accounts.
+                Consider using a trusted password manager.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">🚨</div>
+            <h3>Cyberstalking Prevention</h3>
+            <p>
+                Review location-sharing permissions, account sessions
+                and privacy settings. Seek help if you feel unsafe.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">🎣</div>
+            <h3>Phishing Awareness</h3>
+            <p>
+                Avoid suspicious links, unexpected attachments
+                and messages asking for passwords or OTPs.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">💜</div>
+            <h3>Online Harassment Awareness</h3>
+            <p>
+                Understand online harassment, use platform
+                reporting tools and seek trusted support.
+            </p>
+        </article>
+
+        <article class="suggestion-card">
+            <div class="card-icon">🔒</div>
+            <h3>Digital Privacy</h3>
+            <p>
+                Limit personal information shared publicly.
+                Check app permissions and privacy settings regularly.
+            </p>
+        </article>
+
+            </div>
+
+    <div class="feature-actions">
+        <a class="feature-action primary-action" href="{{ url_for('report') }}">
+            🚨 Report Cybercrime
+        </a>
+    </div>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+
+</body>
+</html>

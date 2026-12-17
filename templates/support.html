@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Resources | HerSafeCyber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">💜</div>
+                <div><p class="feature-eyebrow">Trusted help</p><h1>Support Resources</h1></div>
+            </div>
+            <p class="feature-intro">Choose the support that matches your situation. If you are in immediate danger, contact local emergency services.</p>
+
+            <div class="feature-card-grid support-grid">
+                <article class="suggestion-card support-card">
+                    <div class="card-icon">🚓</div><h3>Emergency Response</h3>
+                    <p>Call 112 for immediate physical or personal safety emergencies in India.</p>
+                    <a class="feature-action" href="tel:112">Call 112</a>
+                </article>
+                <article class="suggestion-card support-card">
+                    <div class="card-icon">🛡️</div><h3>Cybercrime Helpline</h3>
+                    <p>Call 1930 for reporting financial cyber fraud as soon as possible.</p>
+                    <a class="feature-action" href="tel:1930">Call 1930</a>
+                </article>
+                <article class="suggestion-card support-card">
+                    <div class="card-icon">💜</div><h3>Women Helpline</h3>
+                    <p>Call 181 for women seeking support and assistance in India.</p>
+                    <a class="feature-action" href="tel:181">Call 181</a>
+                </article>
+                <article class="suggestion-card support-card">
+                    <div class="card-icon">🤝</div><h3>Trusted People</h3>
+                    <p>Tell a trusted friend or family member, preserve evidence, and avoid confronting someone alone if you may be unsafe.</p>
+                    <a class="feature-action" href="{{ url_for('evidence') }}">Preserve Evidence</a>
+                </article>
+            </div>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+</body>
+</html>

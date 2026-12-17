@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Assistance | HerSafeCyber</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon">🚨</div>
+                <div>
+                    <p class="feature-eyebrow">Immediate support</p>
+                    <h1>Emergency Assistance</h1>
+                </div>
+            </div>
+
+            <p class="feature-intro">
+                If you are experiencing online threats or cybercrime, use the appropriate official service below.
+            </p>
+
+            <div class="feature-card-grid emergency-grid">
+                <article class="suggestion-card emergency-card">
+                    <div class="card-icon">🚓</div>
+                    <h3>Police Emergency</h3>
+                    <p>Immediate emergencies or threats to personal safety.</p>
+                    <div class="helpline-number">112</div>
+                    <a class="feature-action" href="tel:112">Call Emergency Services</a>
+                </article>
+
+                <article class="suggestion-card emergency-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Cybercrime Helpline</h3>
+                    <p>Financial cyber fraud and other cybercrime reports in India.</p>
+                    <div class="helpline-number">1930</div>
+                    <a class="feature-action" href="tel:1930">Call Cybercrime Helpline</a>
+                </article>
+
+                <article class="suggestion-card emergency-card">
+                    <div class="card-icon">💜</div>
+                    <h3>Women Helpline</h3>
+                    <p>Support and assistance for women experiencing harm.</p>
+                    <div class="helpline-number">181</div>
+                    <a class="feature-action" href="tel:181">Call Women Helpline</a>
+                </article>
+            </div>
+
+            <section class="feature-info-panel">
+                <h2>Official Cybercrime Reporting</h2>
+                <p>Submit cybercrime complaints through India's official National Cyber Crime Reporting Portal.</p>
+                <a class="feature-action primary-action" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+                    Visit Official Cybercrime Portal →
+                </a>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+
+</body>
+</html>

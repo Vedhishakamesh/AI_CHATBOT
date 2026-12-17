@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Profile Awareness | HerSafeCyber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=7) }}">
+</head>
+<body>
+<div class="app-container">
+    {% include "_sidebar.html" %}
+    <main class="main-content feature-main">
+        <header class="top-header">
+            <span class="header-label">WOMEN'S CYBERSECURITY</span>
+            <div class="online-status"><span class="status-dot"></span>HerSafeCyber AI</div>
+        </header>
+        <div class="feature-page">
+            <div class="feature-heading">
+                <div class="feature-heading-icon" aria-hidden="true">🕵️</div>
+                <div><p class="feature-eyebrow">Impersonation & catfishing</p><h1>Fake Profile Awareness</h1></div>
+            </div>
+            <p class="feature-intro">Learn to spot patterns that may indicate an impersonation, scam or deceptive account. No single sign proves a profile is fake, and this guide does not verify accounts.</p>
+
+            <section class="feature-info-panel" aria-labelledby="signals-heading">
+                <h2 id="signals-heading">Warning signs to consider</h2>
+                <div class="checklist" id="profile-signals">
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Very little or inconsistent history</strong><span>A new or mostly empty profile has details that don't match what the person tells you.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Photos or details appear elsewhere</strong><span>Profile images or biography text seem copied from unrelated people or accounts.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Pressure to act quickly or move off-platform</strong><span>They rush intimacy, ask for secrecy, or push you to continue on another app.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Requests for money, codes or private information</strong><span>They ask for money, gift cards, passwords, one-time codes, intimate images or personal details.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Claims to be someone you know, but something feels off</strong><span>The handle, writing style or story differs from the person you know, especially with an urgent request.</span></div></label>
+                    <label class="checklist-item"><input type="checkbox"><div><strong>Avoids reasonable, safe verification</strong><span>They repeatedly avoid simple checks through a channel or contact method you already trust.</span></div></label>
+                </div>
+                <div class="check-score" role="status" aria-live="polite">
+                    <span id="profile-signal-message">Select any signs you noticed. This private checklist stays in your browser.</span>
+                    <strong id="profile-signal-count">0 signs</strong>
+                </div>
+            </section>
+
+            <section class="feature-info-panel">
+                <h2>Safer ways to respond</h2>
+                <ul class="feature-list">
+                    <li>Verify through a separate, trusted contact method; don't rely on links or numbers sent by the profile.</li>
+                    <li>Don't send money, passwords, one-time codes, financial details, location information or intimate images.</li>
+                    <li>If someone is impersonating you or another person, report the account through the platform's official tools.</li>
+                    <li>Save the profile URL, username and messages if it is safe to do so, especially if there are threats or harassment.</li>
+                    <li>Block or restrict contact and ask someone you trust for support if you feel pressured or unsafe.</li>
+                </ul>
+                <p>Don't confront or publicly accuse someone based only on a checklist. Accounts can have unusual details for innocent reasons; verify carefully and use the platform's reporting process.</p>
+            </section>
+        </div>
+        {% include "_creator_footer.html" %}
+    </main>
+</div>
+<script>
+const profileSignals = Array.from(document.querySelectorAll("#profile-signals input"));
+function updateProfileSignals() {
+    const selected = profileSignals.filter((signal) => signal.checked).length;
+    document.getElementById("profile-signal-count").textContent =
+        `${selected} ${selected === 1 ? "sign" : "signs"}`;
+    document.getElementById("profile-signal-message").textContent =
+        selected > 0
+            ? "Treat the account cautiously and verify through a trusted channel. These signs do not prove it is fake."
+            : "No signs selected. That does not confirm a profile is genuine; verify before trusting a new account.";
+}
+profileSignals.forEach((signal) => signal.addEventListener("change", updateProfileSignals));
+</script>
+</body>
+</html>
